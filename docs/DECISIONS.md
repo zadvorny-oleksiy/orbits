@@ -83,3 +83,21 @@ A tail is a picture, not a simulation: it points from the Sun through the head, 
 
 ## Dates round to the nearest noon
 A `day` is a whole number at noon. `Math.floor` gave the date of the noon before — a midnight demo date showed the day before, and so would "today" every morning (UTC). `floor(day + 0.5)` picks the calendar date the moment falls on.
+
+## The flight and the follow are one reaction
+Flying to a planet that moves is a chase: interpolating to where it was when tapped would land beside it. The reaction reads the planet's position now and `flight`'s t, and sets the centre to `start + (planet − start) × t`. When t reaches 1 that formula is simply "on the planet", so following needs no second mechanism — it's the same reaction, fired by new days instead of by the flight.
+
+## Zoom flies in log space
+From ×5 to ×500, a linear zoom would spend almost all of the flight far out and rush in at the end. Interpolating the logarithm makes each moment of the flight zoom by the same factor.
+
+## The tap competes with pan and pinch
+Tap against the simultaneous pair in `useCompetingGestures`: a finger that moves becomes a pan and the tap fails; a finger that lifts in place is a tap. Selecting and deselecting both live in the tap, so there's no separate "background" target.
+
+## Hit-test in pixels, on the UI thread
+Planets are tiny markers whose screen size has nothing to do with their AU size, so the hit test works where they're drawn: `toScreen` of each position, the nearest within the ball plus 20 px. It runs in the tap's worklet, next to the positions, with nothing passed to React but the result.
+
+## The card hears of rounded numbers
+Distances and the year's fraction change every frame while time runs. Rounded to what the card shows (0.01 AU, 1 %), they change a few times a second, and only then does React render the card.
+
+## A non-modal card
+The card is a plain view in the bottom column, not a sheet: the shuttle and the map keep working, which is the point — choose Mars, then run time and watch the distance breathe.

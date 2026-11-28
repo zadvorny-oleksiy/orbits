@@ -33,7 +33,7 @@ function Label({ planet, index, positions, camera }: LabelProps) {
     return {
       opacity: Math.min(1, Math.max(0, (pixels - 14) / 16)),
       transform: [
-        { translateX: x + planet.size + 5 },
+        { translateX: x + planet.size + 10 },
         { translateY: y - 8 },
       ],
     };

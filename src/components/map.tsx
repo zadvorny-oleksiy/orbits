@@ -5,6 +5,8 @@ import type { SharedValue } from 'react-native-reanimated';
 
 import { Belt } from '@/components/belt';
 import { Comet, CometOrbit } from '@/components/comet';
+import { DistanceLabel } from '@/components/distance-label';
+import { Focus } from '@/components/focus';
 import { Labels } from '@/components/labels';
 import { Orbit } from '@/components/orbit';
 import { PlanetBall } from '@/components/planet-ball';
@@ -13,6 +15,7 @@ import { Sun } from '@/components/sun';
 import { type Camera, useCameraMatrix } from '@/map/camera';
 import { useCameraGestures } from '@/map/gestures';
 import type { Positions } from '@/map/positions';
+import type { Selection } from '@/map/selection';
 import { PLANETS } from '@/orbits/planets';
 
 type Props = {
@@ -20,16 +23,20 @@ type Props = {
   day: SharedValue<number>;
   startDay: number;
   positions: Positions;
+  selection: Selection;
+  /** "2.31 AU" for the dashed line. */
+  distance: string;
 };
 
 /** The whole map in one Skia canvas, names over it. */
-export function Map({ camera, day, startDay, positions }: Props) {
+export function Map(props: Props) {
+  const { camera, day, startDay, positions, selection } = props;
   const matrix = useCameraMatrix(camera);
-  const gestures = useCameraGestures(camera);
+  const gestures = useCameraGestures(camera, selection);
 
   return (
     <GestureDetector gesture={gestures}>
-      <View testID="map" style={StyleSheet.absoluteFill}>
+      <View testID="map" accessible style={StyleSheet.absoluteFill}>
         <Canvas style={StyleSheet.absoluteFill}>
           <Stars width={camera.width} height={camera.height} />
           {/* In AU, through the camera's matrix. */}
@@ -48,6 +55,11 @@ export function Map({ camera, day, startDay, positions }: Props) {
           {/* In pixels, placed through the same camera. */}
           <Sun camera={camera} />
           <Comet day={day} camera={camera} />
+          <Focus
+            selected={selection.selected}
+            positions={positions}
+            camera={camera}
+          />
           {PLANETS.map((planet, index) => (
             <PlanetBall
               key={planet.id}
@@ -59,6 +71,12 @@ export function Map({ camera, day, startDay, positions }: Props) {
           ))}
         </Canvas>
         <Labels positions={positions} camera={camera} />
+        <DistanceLabel
+          text={props.distance}
+          selected={selection.selected}
+          positions={positions}
+          camera={camera}
+        />
       </View>
     </GestureDetector>
   );

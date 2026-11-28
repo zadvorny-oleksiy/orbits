@@ -161,6 +161,20 @@ export const PLANETS: Planet[] = [
 
 export const EARTH = 2;
 
+/** The mean anomaly (degrees) on a day: how far round since perihelion. */
+export function meanAnomaly(elements: Elements, day: number) {
+  'worklet';
+  const T = day / 36525;
+  const at = (element: Element) => element[0] + element[1] * T;
+  let M = at(elements.L) - at(elements.peri);
+  if (elements.extra) {
+    const [b, c, s, f] = elements.extra;
+    const fT = (f * T * Math.PI) / 180;
+    M += b * T * T + c * Math.cos(fT) + s * Math.sin(fT);
+  }
+  return M;
+}
+
 /** The planet's heliocentric position (AU) on a day since J2000. */
 export function planetAt(elements: Elements, day: number) {
   'worklet';
@@ -168,12 +182,7 @@ export function planetAt(elements: Elements, day: number) {
   const at = (element: Element) => element[0] + element[1] * T;
   const peri = at(elements.peri);
   const node = at(elements.node);
-  let M = at(elements.L) - peri;
-  if (elements.extra) {
-    const [b, c, s, f] = elements.extra;
-    const fT = (f * T * Math.PI) / 180;
-    M += b * T * T + c * Math.cos(fT) + s * Math.sin(fT);
-  }
+  const M = meanAnomaly(elements, day);
   const e = at(elements.e);
   return place(at(elements.a), e, at(elements.I), node, peri - node, M);
 }

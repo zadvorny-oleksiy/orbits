@@ -1,11 +1,14 @@
 import {
+  useCompetingGestures,
   usePanGesture,
   usePinchGesture,
   useSimultaneousGestures,
+  useTapGesture,
 } from 'react-native-gesture-handler';
 import { cancelAnimation, withDecay } from 'react-native-reanimated';
 
 import { type Camera, fit } from '@/map/camera';
+import type { Selection } from '@/map/selection';
 
 /** From all of Neptune's orbit to a close look at one planet. */
 const WIDEST = 34;
@@ -13,9 +16,10 @@ const CLOSEST = 0.06;
 
 /**
  * Pinch zooms around the point between the fingers; pan (one finger or
- * two) moves the map and glides on when you let go.
+ * two) moves the map and glides on when you let go; a tap picks a
+ * planet or, on empty space, lets it go.
  */
-export function useCameraGestures(camera: Camera) {
+export function useCameraGestures(camera: Camera, selection: Selection) {
   const { width, height } = camera;
 
   const pinch = usePinchGesture({
@@ -37,6 +41,7 @@ export function useCameraGestures(camera: Camera) {
   const pan = usePanGesture({
     maxPointers: 2,
     onActivate: () => {
+      selection.letGo();
       cancelAnimation(camera.x);
       cancelAnimation(camera.y);
     },
@@ -52,5 +57,10 @@ export function useCameraGestures(camera: Camera) {
     },
   });
 
-  return useSimultaneousGestures(pinch, pan);
+  const tap = useTapGesture({
+    onActivate: (e) => selection.tap(e.x, e.y),
+  });
+
+  const move = useSimultaneousGestures(pinch, pan);
+  return useCompetingGestures(tap, move);
 }
