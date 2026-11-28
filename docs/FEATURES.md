@@ -12,3 +12,5 @@ What the app does now. `HISTORY.md` has the order it was built in.
 - Time runs from 1800 to 2200 and slows down softly as it nears either end.
 - A **Today** pill appears once the date has moved and flies it back to today.
 - In a demo, `AUTOPLAY_SPEED` lets time run on its own while the shuttle rests.
+- The asteroid belt between Mars and Jupiter: 1500 dots, each on its own orbit, the inner ones overtaking the outer ones as time runs.
+- Halley's comet on its long, faint orbit (0.59 … 35 AU, the other way round from the planets). Near the Sun it grows a tail — a wide pale dust tail and a thin blue one — always pointing away from the Sun, longer the closer it gets. The console checks its perihelia: 9 Feb 1986 and 28 Jul 2061, 0.587 AU from the Sun.

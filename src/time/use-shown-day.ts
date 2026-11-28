@@ -6,7 +6,7 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { toMs } from '@/time/dates';
+import { toMs, wholeDay } from '@/time/dates';
 
 /** Faster than this (days/s), only a new year ticks. */
 const YEARS_ONLY = 400;
@@ -19,7 +19,7 @@ export function useShownDay(
   day: SharedValue<number>,
   speed: SharedValue<number>,
 ) {
-  const [shown, setShown] = useState(() => Math.floor(day.get()));
+  const [shown, setShown] = useState(() => wholeDay(day.get()));
   const last = useRef({ month: -1, year: -1 });
 
   const onDay = (whole: number) => {
@@ -38,7 +38,7 @@ export function useShownDay(
   };
 
   useAnimatedReaction(
-    () => Math.floor(day.get()),
+    () => wholeDay(day.get()),
     (now, before) => {
       if (now !== before) scheduleOnRN(onDay, now);
     },

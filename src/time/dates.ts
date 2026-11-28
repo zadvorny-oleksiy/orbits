@@ -23,6 +23,15 @@ export function toMs(day: number) {
 export const FIRST_DAY = toDay(Date.UTC(1800, 0, 1, 12));
 export const LAST_DAY = toDay(Date.UTC(2200, 11, 31, 12));
 
+/**
+ * The whole `day` whose calendar date `day` falls on: days count from
+ * noon, so a date runs from x − 0.5 to x + 0.5.
+ */
+export function wholeDay(day: number) {
+  'worklet';
+  return Math.floor(day + 0.5);
+}
+
 /** Today, or the demo's start date. */
 export function today() {
   return toDay(DEMO_DATE ?? Date.now());

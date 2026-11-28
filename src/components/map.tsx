@@ -3,6 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import type { SharedValue } from 'react-native-reanimated';
 
+import { Belt } from '@/components/belt';
+import { Comet, CometOrbit } from '@/components/comet';
 import { Labels } from '@/components/labels';
 import { Orbit } from '@/components/orbit';
 import { PlanetBall } from '@/components/planet-ball';
@@ -21,7 +23,7 @@ type Props = {
 };
 
 /** The whole map in one Skia canvas, names over it. */
-export function Map({ camera, startDay, positions }: Props) {
+export function Map({ camera, day, startDay, positions }: Props) {
   const matrix = useCameraMatrix(camera);
   const gestures = useCameraGestures(camera);
 
@@ -40,9 +42,12 @@ export function Map({ camera, startDay, positions }: Props) {
                 zoom={camera.zoom}
               />
             ))}
+            <CometOrbit zoom={camera.zoom} />
+            <Belt day={day} zoom={camera.zoom} />
           </Group>
           {/* In pixels, placed through the same camera. */}
           <Sun camera={camera} />
+          <Comet day={day} camera={camera} />
           {PLANETS.map((planet, index) => (
             <PlanetBall
               key={planet.id}

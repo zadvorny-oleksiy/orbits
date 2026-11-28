@@ -65,3 +65,21 @@ The knob is absolute with `left: '50%'`; on a track with horizontal padding Yoga
 
 ## Haptics from the day React already hears about
 React gets each new whole day for the date text anyway, so the month and year ticks are worked out there from a plain `Date`. Nothing extra runs on the UI thread, and at ten years a second the year still ticks ten times a second, while month ticks stop above 400 days a second where they would blur into a buzz.
+
+## The belt moves with the day, not the camera
+The 1500 asteroids are placed in AU and drawn inside the camera's matrix, like the orbits. Their derived value depends only on `day`: panning or pinching a still map recomputes nothing, and running time costs 1500 Kepler solves a frame — a few Newton steps each for e < 0.2.
+
+## Two `Points` calls for two brightnesses
+`Points` draws every dot with one paint. Splitting the array in half gives the belt depth with two calls instead of 1500 circles.
+
+## Halley's orbit by eccentric anomaly
+With e = 0.967 the comet spends decades far out and weeks near the Sun. Tracing the orbit by even steps of time (or of M) would leave the hairpin round the Sun as a few straight segments; even steps of E put the points where the curve bends.
+
+## Halley's period from two perihelia
+Real comets drift — planets tug Halley by months each orbit. Fitting the period to 1986 and 2061 makes both of the comet's famous dates in the app's range land exactly; 1835 and 1910 come out a few months off, which a map of 400 years doesn't show.
+
+## A tail by formula, in pixels
+A tail is a picture, not a simulation: it points from the Sun through the head, its length in AU grows as `r^−1.5` and fades out beyond 3 … 5 AU, and the zoom turns that into pixels. Its width stays in pixels, so a zoomed-out comet doesn't become a fat wedge.
+
+## Dates round to the nearest noon
+A `day` is a whole number at noon. `Math.floor` gave the date of the noon before — a midnight demo date showed the day before, and so would "today" every morning (UTC). `floor(day + 0.5)` picks the calendar date the moment falls on.

@@ -1,3 +1,4 @@
+import { halleyAt, NEXT_PERIHELION, PERIHELION } from '@/orbits/halley';
 import { EARTH, PLANETS, planetAt } from '@/orbits/planets';
 import { toDay, toMs } from '@/time/dates';
 
@@ -24,6 +25,17 @@ function opposition(around: number) {
   return from;
 }
 
+/** The day Halley is nearest the Sun within ±200 days of `around`. */
+function perihelion(around: number) {
+  let best = around;
+  for (let day = around - 200; day <= around + 200; day += 0.05) {
+    const p = halleyAt(day);
+    const q = halleyAt(best);
+    if (Math.hypot(p.x, p.y, p.z) < Math.hypot(q.x, q.y, q.z)) best = day;
+  }
+  return best;
+}
+
 /** Logs our dates next to the known ones (in development). */
 export function runChecks() {
   const known = ['2025-01-16', '2027-02-19'];
@@ -32,5 +44,12 @@ export function runChecks() {
     const found = opposition(expected);
     const ours = new Date(toMs(found)).toISOString().slice(0, 16);
     console.log(`Mars opposition ${date}: ours ${ours} UTC`);
+  }
+  for (const known of [PERIHELION, NEXT_PERIHELION]) {
+    const found = perihelion(known);
+    const p = halleyAt(found);
+    const date = new Date(toMs(found)).toISOString().slice(0, 10);
+    const q = Math.hypot(p.x, p.y, p.z).toFixed(3);
+    console.log(`Halley perihelion: ${date}, ${q} AU from the Sun`);
   }
 }

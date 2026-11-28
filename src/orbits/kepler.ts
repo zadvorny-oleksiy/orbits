@@ -22,19 +22,19 @@ export function wrap(degrees: number) {
 }
 
 /**
- * The position on an orbit, given in degrees: the inclination I, the
- * node Ω, the argument of perihelion ω and the mean anomaly M.
+ * A point on an orbit given its eccentric anomaly E (radians); angles
+ * in degrees: the inclination I, the node Ω, the argument of
+ * perihelion ω.
  */
-export function place(
+export function orbitPoint(
   a: number,
   e: number,
   I: number,
   node: number,
   w: number,
-  M: number,
+  E: number,
 ): Vec3 {
   'worklet';
-  const E = solveKepler(wrap(M) * RAD, e);
   // In the orbit's own plane, perihelion along x.
   const px = a * (Math.cos(E) - e);
   const py = a * Math.sqrt(1 - e * e) * Math.sin(E);
@@ -50,4 +50,18 @@ export function place(
     y: (cw * sn + sw * cn * ci) * px + (-sw * sn + cw * cn * ci) * py,
     z: sw * si * px + cw * si * py,
   };
+}
+
+/** The position on an orbit at the mean anomaly M (degrees). */
+export function place(
+  a: number,
+  e: number,
+  I: number,
+  node: number,
+  w: number,
+  M: number,
+): Vec3 {
+  'worklet';
+  const E = solveKepler(wrap(M) * RAD, e);
+  return orbitPoint(a, e, I, node, w, E);
 }

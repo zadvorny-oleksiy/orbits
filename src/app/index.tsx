@@ -10,7 +10,7 @@ import { Today } from '@/components/today';
 import { useCamera } from '@/map/camera';
 import { usePositions } from '@/map/positions';
 import { runChecks } from '@/orbits/check';
-import { formatDate, today } from '@/time/dates';
+import { formatDate, today, wholeDay } from '@/time/dates';
 import { useShownDay } from '@/time/use-shown-day';
 import { useTime } from '@/time/use-time';
 
@@ -20,7 +20,7 @@ export default function Orbits() {
   const shown = useShownDay(time.day, time.speed);
   const positions = usePositions(time.day);
   const camera = useCamera(width, height);
-  const away = Math.abs(shown - Math.floor(today())) >= 1;
+  const away = shown !== wholeDay(today());
 
   useEffect(() => {
     if (__DEV__) runChecks();
