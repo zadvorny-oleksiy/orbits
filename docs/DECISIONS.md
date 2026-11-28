@@ -47,3 +47,21 @@ Its width follows the zoom every frame as an animated style; the label is React 
 
 ## Names fade by orbit gap, not by overlap
 Checking which labels overlap would need their measured widths. The gap between neighbouring orbits on screen says the same thing — when orbits stick together, so do the names on them — and it's one multiplication per label per frame.
+
+## One clock moves the day
+Only the frame callback adds to `day`; the shuttle just sets `speed`. Time runs at the same rate on a 60 Hz and a 120 Hz screen (it uses the frame's real duration), and autoplay for the demo is one `||` in the same place. Today's flight is the one exception, and the `travelling` flag keeps the two apart.
+
+## An exponential shuttle
+Time on this map spans 400 years, but a planet's motion is interesting at days a second. `1 × 3652.5^t` gives each part of the pull its own scale: the first third is days, the middle months, the end years. A linear pull would put everything useful into the first few pixels.
+
+## Soft ends by braking, not clamping
+A hard clamp at 1800 would stop the planets dead mid-swing. Scaling the speed by the room left (over half a second of travel) makes time ease into the limit at any speed, like a car braking for a wall it can see.
+
+## The shuttle measures itself into a shared value
+The knob's room came from `onLayout` into React state at first, and the gesture's worklet kept an old value: a full pull read as 94 % (6 years/s instead of 10). The room now lives in a shared value the worklet reads at the moment of the pull.
+
+## No padding on the shuttle's track
+The knob is absolute with `left: '50%'`; on a track with horizontal padding Yoga measured that half inside the padding, and the knob sat 18 pt left of the middle. The padding moved to the hint labels' margins.
+
+## Haptics from the day React already hears about
+React gets each new whole day for the date text anyway, so the month and year ticks are worked out there from a plain `Date`. Nothing extra runs on the UI thread, and at ten years a second the year still ticks ten times a second, while month ticks stop above 400 days a second where they would blur into a buzz.

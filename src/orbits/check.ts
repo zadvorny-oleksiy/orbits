@@ -1,5 +1,5 @@
 import { EARTH, PLANETS, planetAt } from '@/orbits/planets';
-import { toDay, toMs } from '@/orbits/time';
+import { toDay, toMs } from '@/time/dates';
 
 const MARS = 3;
 

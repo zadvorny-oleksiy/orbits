@@ -8,3 +8,7 @@ What the app does now. `HISTORY.md` has the order it was built in.
 - Pinch to zoom around the point between your fingers, from all of Neptune's orbit to a close look at one planet; drag with one or two fingers to move the map — it glides on when you let go.
 - Each planet's name in small Sora next to it; a name fades out when its orbit gets too close to the one inside it, and an inner planet fades into the Sun's glow when you zoom far out.
 - A scale bar in the bottom-left corner (`── 1 AU`, `── 10 AU`) that picks a round length by itself.
+- Time runs with a shuttle at the bottom: pull the teal knob right for the future, left for the past; the further, the faster — from a day to ten years a second. Let go and it springs back to the middle and time stops. While you pull, the date counts and the speed shows under it (`× 1 month/s`, `× −3 years/s`); the phone ticks on each new month, or each new year when fast.
+- Time runs from 1800 to 2200 and slows down softly as it nears either end.
+- A **Today** pill appears once the date has moved and flies it back to today.
+- In a demo, `AUTOPLAY_SPEED` lets time run on its own while the shuttle rests.

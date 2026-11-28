@@ -18,9 +18,10 @@ export function toMs(day: number) {
   return J2000_MS + day * MS_PER_DAY;
 }
 
-// After the functions: worklets are not hoisted.
-export const FIRST_DAY = toDay(Date.UTC(1800, 0, 1));
-export const LAST_DAY = toDay(Date.UTC(2200, 11, 31));
+// After the functions: worklets are not hoisted. At noon, like J2000,
+// so a whole `day` is still the same calendar date.
+export const FIRST_DAY = toDay(Date.UTC(1800, 0, 1, 12));
+export const LAST_DAY = toDay(Date.UTC(2200, 11, 31, 12));
 
 /** Today, or the demo's start date. */
 export function today() {
