@@ -35,3 +35,15 @@ A ball lit from one side is one radial gradient (light tint → colour → nearl
 
 ## Saturn's ring in two halves
 A ring drawn over the ball crosses its face; under it, the ball hides the near side. The ring is drawn twice: the whole ellipse faint before the ball, then only its lower (near) half bright after it.
+
+## Zoom around the focal point, in two lines
+The camera is a centre and a zoom, so keeping the point under the fingers still is algebra: that AU point is `centre + d / zoom` before and must be `centre' + d / next` after, so the centre moves by `d / zoom − d / next`. No matrix inversion, and the same two numbers drive both the matrix and `toScreen`.
+
+## Pinch and pan together
+`useSimultaneousGestures(pinch, pan)` with a two-finger pan: while pinching, the fingers' midpoint also moves the map, which is how Maps feels. A one-finger drag is just the pan.
+
+## The scale bar re-renders only on a new length
+Its width follows the zoom every frame as an animated style; the label is React text, and `useAnimatedReaction` hands it a new value only when the round length changes — a few times per pinch, not sixty times a second.
+
+## Names fade by orbit gap, not by overlap
+Checking which labels overlap would need their measured widths. The gap between neighbouring orbits on screen says the same thing — when orbits stick together, so do the names on them — and it's one multiplication per label per frame.

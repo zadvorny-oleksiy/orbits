@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Header } from '@/components/header';
 import { Map } from '@/components/map';
+import { ScaleBar } from '@/components/scale-bar';
 import { useCamera } from '@/map/camera';
 import { usePositions } from '@/map/positions';
 import { runChecks } from '@/orbits/check';
@@ -31,6 +32,9 @@ export default function Orbits() {
       />
       <SafeAreaView style={styles.content} pointerEvents="box-none">
         <Header date={formatDate(startDay)} />
+        <View style={styles.bottom} pointerEvents="box-none">
+          <ScaleBar zoom={camera.zoom} />
+        </View>
       </SafeAreaView>
     </View>
   );
@@ -42,5 +46,11 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+  },
+  bottom: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    paddingHorizontal: 20,
+    paddingBottom: 12,
   },
 });

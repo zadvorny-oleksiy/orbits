@@ -65,8 +65,14 @@ export function PlanetBall({ planet, index, positions, camera }: Props) {
       .detach(),
   );
 
+  // Zoomed far out, an inner planet sinks into the Sun's glow.
+  const orbit = planet.elements.a[0];
+  const opacity = useDerivedValue(() =>
+    Math.min(1, Math.max(0, (orbit * camera.zoom.value - 6) / 10)),
+  );
+
   return (
-    <Group>
+    <Group opacity={opacity}>
       <Circle c={center} r={r * 3}>
         <RadialGradient
           c={center}
