@@ -23,3 +23,15 @@ Six pairs per planet are the table itself, copied line by line: easy to check ag
 
 ## Opposition by bisection
 An opposition is the moment Mars and Earth have the same heliocentric longitude. Within ±60 days of the known date Earth overtakes Mars exactly once, so the gap falls through zero once and halving the window 50 times finds it — no derivatives and no step size to tune.
+
+## Orbits through the matrix, planets in pixels
+Two kinds of things are on the map. Orbits are geometry in AU: traced once and drawn inside a `Group` with the camera's matrix, so a zoom or a pan changes one matrix and nothing is rebuilt; their stroke is 1 / zoom so it stays a pixel. The Sun and the planets are markers with a size in pixels: drawn outside the group at `toScreen` of their position, so they don't swell on zoom and their blur and gradients are in pixels too.
+
+## An orbit is traced once
+Tracing an orbit by stepping the planet through one period uses the same `planetAt` as the planet itself, so the ball sits exactly on its line. The elements drift by arcseconds a century, so the path is traced for the start day and not again when time runs.
+
+## The light comes from the gradient's centre
+A ball lit from one side is one radial gradient (light tint → colour → nearly navy) whose centre is moved half a radius towards the Sun. No shading maths, no second shape — and it turns as the planet goes round.
+
+## Saturn's ring in two halves
+A ring drawn over the ball crosses its face; under it, the ball hides the near side. The ring is drawn twice: the whole ellipse faint before the ball, then only its lower (near) half bright after it.

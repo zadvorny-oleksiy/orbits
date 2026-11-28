@@ -1,0 +1,51 @@
+import { Canvas, Group } from '@shopify/react-native-skia';
+import { StyleSheet } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
+
+import { Orbit } from '@/components/orbit';
+import { PlanetBall } from '@/components/planet-ball';
+import { Stars } from '@/components/stars';
+import { Sun } from '@/components/sun';
+import { type Camera, useCameraMatrix } from '@/map/camera';
+import type { Positions } from '@/map/positions';
+import { PLANETS } from '@/orbits/planets';
+
+type Props = {
+  camera: Camera;
+  day: SharedValue<number>;
+  startDay: number;
+  positions: Positions;
+};
+
+/** The whole map in one Skia canvas. */
+export function Map({ camera, startDay, positions }: Props) {
+  const matrix = useCameraMatrix(camera);
+
+  return (
+    <Canvas style={StyleSheet.absoluteFill}>
+      <Stars width={camera.width} height={camera.height} />
+      {/* In AU, through the camera's matrix. */}
+      <Group matrix={matrix}>
+        {PLANETS.map((planet) => (
+          <Orbit
+            key={planet.id}
+            planet={planet}
+            day={startDay}
+            zoom={camera.zoom}
+          />
+        ))}
+      </Group>
+      {/* In pixels, placed through the same camera. */}
+      <Sun camera={camera} />
+      {PLANETS.map((planet, index) => (
+        <PlanetBall
+          key={planet.id}
+          planet={planet}
+          index={index}
+          positions={positions}
+          camera={camera}
+        />
+      ))}
+    </Canvas>
+  );
+}

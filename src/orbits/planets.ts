@@ -25,6 +25,9 @@ export type Planet = {
   name: string;
   kind: 'rocky planet' | 'gas giant' | 'ice giant';
   color: string;
+  /** The ball's radius on screen, px: sizes are exaggerated. */
+  size: number;
+  ring?: boolean;
   elements: Elements;
 };
 
@@ -34,6 +37,7 @@ export const PLANETS: Planet[] = [
     name: 'Mercury',
     kind: 'rocky planet',
     color: '#B8B2A7',
+    size: 3,
     elements: {
       a: [0.38709843, 0],
       e: [0.20563661, 0.00002123],
@@ -48,6 +52,7 @@ export const PLANETS: Planet[] = [
     name: 'Venus',
     kind: 'rocky planet',
     color: '#EBCB8B',
+    size: 4.5,
     elements: {
       a: [0.72332102, -0.00000026],
       e: [0.00676399, -0.00005107],
@@ -62,6 +67,7 @@ export const PLANETS: Planet[] = [
     name: 'Earth',
     kind: 'rocky planet',
     color: '#4FA3FF',
+    size: 4.6,
     elements: {
       a: [1.00000018, -0.00000003],
       e: [0.01673163, -0.00003661],
@@ -76,6 +82,7 @@ export const PLANETS: Planet[] = [
     name: 'Mars',
     kind: 'rocky planet',
     color: '#E8603C',
+    size: 3.8,
     elements: {
       a: [1.52371243, 0.00000097],
       e: [0.09336511, 0.00009149],
@@ -90,6 +97,7 @@ export const PLANETS: Planet[] = [
     name: 'Jupiter',
     kind: 'gas giant',
     color: '#D9A877',
+    size: 9,
     elements: {
       a: [5.20248019, -0.00002864],
       e: [0.0485359, 0.00018026],
@@ -105,6 +113,8 @@ export const PLANETS: Planet[] = [
     name: 'Saturn',
     kind: 'gas giant',
     color: '#E9D18F',
+    size: 7.5,
+    ring: true,
     elements: {
       a: [9.54149883, -0.00003065],
       e: [0.05550825, -0.00032044],
@@ -120,6 +130,7 @@ export const PLANETS: Planet[] = [
     name: 'Uranus',
     kind: 'ice giant',
     color: '#8FE6EA',
+    size: 6,
     elements: {
       a: [19.18797948, -0.00020455],
       e: [0.0468574, -0.0000155],
@@ -135,6 +146,7 @@ export const PLANETS: Planet[] = [
     name: 'Neptune',
     kind: 'ice giant',
     color: '#5B7CFF',
+    size: 6,
     elements: {
       a: [30.06952752, 0.00006447],
       e: [0.00895439, 0.00000818],
