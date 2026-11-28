@@ -14,13 +14,16 @@ type Props = {
   index: number;
   facts: Facts;
   onClose: () => void;
+  /** In the narrow side panel: one distance per line. */
+  stacked?: boolean;
 };
 
 /** A translucent, non-modal card: the shuttle keeps working under it. */
-export function PlanetCard({ index, facts, onClose }: Props) {
+export function PlanetCard({ index, facts, onClose, stacked }: Props) {
   const planet = PLANETS[index];
+  const fromSun = `${facts.sun.toFixed(2)} AU from Sun`;
   const fromEarth =
-    index === EARTH ? '' : ` · ${facts.earth.toFixed(2)} AU from Earth`;
+    index === EARTH ? null : `${facts.earth.toFixed(2)} AU from Earth`;
 
   return (
     <Animated.View
@@ -34,9 +37,16 @@ export function PlanetCard({ index, facts, onClose }: Props) {
         <Text style={styles.name}>{planet.name}</Text>
         <Text style={styles.kind}> · {planet.kind}</Text>
       </View>
-      <Text style={styles.line}>
-        {facts.sun.toFixed(2)} AU from Sun{fromEarth}
-      </Text>
+      {stacked ? (
+        <>
+          <Text style={styles.line}>{fromSun}</Text>
+          {fromEarth && <Text style={styles.line}>{fromEarth}</Text>}
+        </>
+      ) : (
+        <Text style={styles.line}>
+          {fromEarth ? `${fromSun} · ${fromEarth}` : fromSun}
+        </Text>
+      )}
       <Text style={styles.line}>
         {yearGlyph(facts.year)} year {Math.round(facts.year * 100)}%
         {'   ·   '}

@@ -12,10 +12,12 @@ import { formatSpeed, speedStep } from '@/time/speed';
 type Props = {
   date: string;
   speed: SharedValue<number>;
+  /** A tablet: bigger type. */
+  large?: boolean;
 };
 
 /** The date in big type; under it the time's speed while it runs. */
-export function Header({ date, speed }: Props) {
+export function Header({ date, speed, large }: Props) {
   const [step, setStep] = useState(0);
 
   useAnimatedReaction(
@@ -27,7 +29,7 @@ export function Header({ date, speed }: Props) {
 
   return (
     <View style={styles.header} pointerEvents="none">
-      <Text style={styles.date}>{date}</Text>
+      <Text style={[styles.date, large && styles.large]}>{date}</Text>
       <Text style={[styles.speed, step === 0 && styles.hidden]}>
         {formatSpeed(step)}
       </Text>
@@ -46,6 +48,9 @@ const styles = StyleSheet.create({
     fontSize: 30,
     letterSpacing: 0.5,
     fontVariant: ['tabular-nums'],
+  },
+  large: {
+    fontSize: 42,
   },
   speed: {
     marginTop: 2,

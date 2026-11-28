@@ -101,3 +101,12 @@ Distances and the year's fraction change every frame while time runs. Rounded to
 
 ## A non-modal card
 The card is a plain view in the bottom column, not a sheet: the shuttle and the map keep working, which is the point — choose Mars, then run time and watch the distance breathe.
+
+## A panel that's always there in landscape
+If the panel came and went with the card, the map would change width on every tap and the camera — centred on the map — would jump sideways. A fixed panel with a hint keeps the map still; on a phone in portrait the card floats over the map instead, where its height doesn't move anything.
+
+## The camera is sized to the map, not the window
+`toScreen` and the matrix centre the view on the camera's `width / 2`. Giving it the map column's width (window − panel) keeps the Sun, and a followed planet, in the middle of what you can see rather than under the panel's edge.
+
+## Distances stack in the panel
+"5.34 AU from Sun · 4.43 AU from Earth" wrapped mid-phrase in a 320 pt panel. A `stacked` card puts one distance per line, which reads as a list there; the phone keeps the plan's one-line form.
