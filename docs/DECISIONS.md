@@ -11,3 +11,15 @@ The worklets Babel plugin turns a `'worklet'` function into a constant, so a top
 
 ## Dates in UTC
 The elements, the opposition dates and Halley's perihelion are all in UTC, so the date on screen is too. Near midnight it can be a day off the phone's calendar; on a map of years that's invisible.
+
+## JPL's long table, not the short one
+JPL gives two tables: 1800–2050 (more exact) and 3000 BC – 3000 AD. The app runs 1800–2200, past the short table's end, so it uses the long one with its extra terms for the giant planets (the Jupiter–Saturn great inequality). The check shows Mars' oppositions within an hour — far below a pixel.
+
+## Newton's method from M
+For a planet's small e, starting at `E = M` converges in 3–4 steps. Halley's e = 0.967 can overshoot from there near perihelion, so for e ≥ 0.8 the start is π (the standard safe start); the loop stops on a step under 1e-12 or after 30 tries.
+
+## Elements as `[value, rate]` pairs
+Six pairs per planet are the table itself, copied line by line: easy to check against JPL's page in the video, and `at(element)` turns each into its value at T with one expression.
+
+## Opposition by bisection
+An opposition is the moment Mars and Earth have the same heliocentric longitude. Within ±60 days of the known date Earth overtakes Mars exactly once, so the gap falls through zero once and halving the window 50 times finds it — no derivatives and no step size to tune.
